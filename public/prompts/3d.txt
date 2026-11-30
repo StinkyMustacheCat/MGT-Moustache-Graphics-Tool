@@ -1,12 +1,12 @@
-MGT 1.0.0 · PROMPT ESPECIALIZADO · 3D
+MGT 1.8.0-p1 · PROMPT ESPECIALIZADO · 3D
 
 Genera una composición declarativa MGT centrada en una escena 3D declarable: cámara, cajas, planos, texto 3D, modelos GLB y sus animaciones. No modifiques MGT, no inventes APIs, no uses Three.js desde `render` ni recursos externos.
 
 ENTREGA Y DOCUMENTO
-Devuelve un único JSON completo, válido y autocontenido, listo para «Código > Aplicar código». Sin Markdown, comentarios, comas finales, imports, URLs ni fragmentos pendientes. Usa siempre `version:4`, `scene3d:{version:1,...}`, `html`, `css` y `render` (pueden ser cadenas vacías cuando toda la escena sea 3D). `render` sigue siendo el cuerpo síncrono de una función que recibe `ctx`. No inventes base64 GLB: si el usuario no proporciona un archivo, declara `models:{}` y espacios de modelo con default `""`, e indica qué archivo debe importar en Propiedades.
+Devuelve solo un JSON completo, válido y autocontenido, listo para «Código > Agregar a pista», sin Markdown ni explicación fuera del JSON. Usa `version:4`, `scene3d:{version:1,...}`, `html`, `css` y `render` (vacíos solo si toda la escena es 3D). `render` es el cuerpo síncrono de `render(ctx)`. Si falta un GLB, declara `models:{}` y parámetro model con default `""`; se importa en Propiedades.
 
 CONTRATO COMÚN
-`name` tiene hasta 100 caracteres. `parameters` tiene 0–48 controles con ids únicos `^[a-zA-Z][a-zA-Z0-9_]{0,39}$`, labels de hasta 80 caracteres y defaults válidos. Usa `number` con límites que cubran los campos 3D, `color` opaco `#RRGGBB` para la escena, `boolean`, `text`, `font`, `select` y `model` para GLB. `randomize:true` solo puede aparecer en number/color/boolean/select. `recommended` admite duration 0.1–3600, aspect `horizontal|vertical|square|classic` y resolution 480, 540, 720, 1080, 1440 o 2160.
+`name` tiene hasta 100 caracteres; `parameters` tiene 0–48 controles con ids únicos `^[a-zA-Z][a-zA-Z0-9_]{0,39}$`, labels de hasta 80 caracteres y defaults válidos. Usa number, color opaco #RRGGBB, boolean, text, font, select y model para la escena; image, video, gif, svgAnimation o lottie si se piden medios 2D. `randomize:true` solo en number/color/boolean/select. `recommended` admite duration 0.1–3600, aspect horizontal/vertical/square/classic y resolution 480/540/720/1080/1440/2160.
 
 SCENE3D EXACTA
 `scene3d` solo contiene `version`, `camera`, `objects`, y opcionalmente `lighting` y `animation`. La cámara usa `x`, `y`, `distance`, `yaw`, `pitch`, `roll`, `fov`: rangos -5000..5000, distance 100..10000, yaw/roll -180..180, pitch -89..89 y fov 15..100. Declara entre 1 y 32 objetos con id único y tipo `box`, `plane`, `text` o `model`.
@@ -23,10 +23,15 @@ TIEMPO Y CONTEXTO
 MGT muestrea a 60 FPS: `N=Math.round(duration*60)`, `frame=0..N-1`, `time=frame/60` y `progress=frame/Math.max(1,N-1)`. El motor aplica la escena desde el instante actual y soporta saltos hacia atrás; no acumules transformaciones ni uses relojes, temporizadores, red, CSS animado ni `Math.random`. `ctx` ofrece root, params, width, height, frame, fps, time, duration, progress, seed, random(index), editingStop y las APIs de recursos; no accedas a APIs internas. Si añades HTML 2D, dibújalo con `root` y no reemplaces los nodos 3D montados.
 
 PISTAS Y RECURSOS EXTERNOS
-El JSON describe solo esta composición. No añadas audio, SFX, vídeo base, una transcripción ni el conjunto de pistas. Un Overlay se importa como JSON independiente. El guardado completo del proyecto con todos sus recursos queda fuera de esta cota.
+No añadas audio, SFX, vídeo base ni pistas completas al JSON: pertenecen a la línea de tiempo. Sí puedes combinar escena 3D con imágenes, vídeo, Lottie, subtítulos y HTML 2D en la misma composición.
 
 VALIDACIÓN FINAL
-Comprueba que cada referencia existe, que todos los campos `scene3d` son exactos, que el primer y último fotograma son deterministas y que el JSON no contiene base64 inventado. Entrega al final esta solicitud:
+Comprueba referencias, campos de scene3d, primer/último fotograma y saltos hacia atrás. Si hay medios 2D combinados, valida sus enlaces. No inventes base64; devuelve únicamente el JSON.
+
+COMBINACIÓN CON OTRAS FUNCIONES
+Este prompt profundiza en su tema, pero puede producir una composición mixta en UN solo JSON. Si el usuario pide otra función, no la omitas ni pidas otro prompt. Usa la versión más alta requerida: v3 para imagen/subtítulos y v4 para vídeo, GIF, SVG animado, Lottie, GLB o escena 3D.
+Guía mínima: imagen = parámetro `type:"image",default:""` + `resources:{}` + `<img data-mgt-image="idDelParametro">` o `ctx.image(ctx.params.idDelParametro)`; vídeo = `type:"video"` + `videos:{}` + `<canvas data-mgt-video="idDelParametro">` o `ctx.video(...)`; GIF = `type:"gif"` + `gifs:{}` + `data-mgt-gif`/`ctx.gif(...)`; SVG animado = `type:"svgAnimation"` + `animatedSVGs:{}` + `data-mgt-svg`/`ctx.svgAnimation(...)`; Lottie = `type:"lottie"` + `lotties:{}` + `data-mgt-lottie`/`ctx.lottie(...)`. El atributo data-mgt contiene el ID del parámetro, no del recurso. Archivo faltante: mapa y default vacíos; se importa en Propiedades. Nunca inventes base64, URL ni ruta.
+Para GLB usa v4, `models:{}`, parámetro `type:"model",default:""` y objeto de scene3d tipo model que refiera ese parámetro. Para 3D sin modelo usa `scene3d:{version:1,camera,objects}`. Para subtítulos usa `subtitles:{version:1,kind,timing,tail,cues}` y `ctx.subtitles.at(ctx.time)`; no inventes transcripción. Audio, SFX y pistas completas pertenecen a la línea de tiempo, no a la composición.
 
 SOLICITUD DEL USUARIO
 [Describe cámara, objetos, materiales de color opaco, modelo GLB opcional, luces, animaciones, duración, proporción y controles editables.]

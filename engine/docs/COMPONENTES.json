@@ -1,5 +1,5 @@
 {
-  "mgt": "1.6.4",
+  "mgt": "1.8.4",
   "platform": "Windows x64",
   "node": {
     "version": "v24.21.0",
@@ -49,6 +49,7 @@
   },
   "windowsLauncher": {
     "name": "MGT.exe",
+    "fileVersion": "1.4.0.0",
     "source": "scripts/MGT.cs",
     "license": "GPL-3.0-or-later",
     "framework": "Windows .NET Framework 4.x (sistema, no redistribuido)"
@@ -75,5 +76,13 @@
     "source": "public/animated-svg.js",
     "license": "GPL-3.0-or-later",
     "implementation": "Original deterministic interpolation and static SVG rasterization; no new dependencies"
+  },
+  "lottieWeb": {
+    "version": "5.13.0",
+    "source": "https://www.npmjs.com/package/lottie-web/v/5.13.0",
+    "archiveSha256": "00f306a9b5669abf9622c418b549681d1b858e0b7fa7ea6adc0772ca57c3fd4f",
+    "license": "MIT",
+    "implementation": "Canvas player bundled offline in public/lottie-vendor.js",
+    "notices": "third-party/lottie-web/package/LICENSE.md"
   }
 }

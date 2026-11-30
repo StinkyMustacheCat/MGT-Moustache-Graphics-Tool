@@ -1,4 +1,4 @@
-# Inicio y cierre · MGT 1.6.4
+# Inicio y cierre · MGT 1.0.0
 
 Abre **MGT.exe** o **Iniciar MGT.cmd**. No se abre una consola ni una ventana de lanzamiento adicional. El programa inicia su servidor, comprueba la conexión y verifica que la vista real termine de prepararse. El aviso de inicio y Reintentar siguen disponibles dentro de la interfaz.
 
@@ -6,7 +6,7 @@ Al cerrar la ventana se detienen el servidor y navegador de esa sesión, se canc
 
 Abrir MGT otra vez mientras está abierto solicita traer la misma ventana al frente. Una copia ubicada en otra carpeta tiene una sesión independiente. El cierre utiliza las referencias de sus procesos propios; no detiene otros servidores, navegadores ni herramientas. El modo de desarrollo node launcher.cjs --no-open mantiene deliberadamente el servidor sin ventana; se detiene con --stop.
 
-El icono proporcionado se conserva en public/icon.ico y se usa en la interfaz, favicon, MGT.exe y los iconos grande/pequeño de su ventana. La integración registra esos iconos en Windows; 
+El icono proporcionado se conserva en public/icon.ico y se usa en la interfaz, favicon, MGT.exe y los iconos grande/pequeño de su ventana. La integración registra esos iconos en Windows;
 
 Se reutiliza browser-profile para conservar preferencias. Estas se asocian a la ubicación y al origen local; cambiar de carpeta o puerto puede dar lugar a otro perfil/origen, como en la versión anterior.
 

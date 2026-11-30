@@ -14,7 +14,7 @@ const FPS=AssetV1.FPS;
 
 function hash(value){return crypto.createHash('sha256').update(value).digest('hex');}
 function assertObject(value,label){if(!value||typeof value!=='object'||Array.isArray(value))throw Error(label+' no válido.');}
-function capabilities(){return {engineVersion,assetContracts:[1,2],sourceFormats:[...FORMAT],profiles:['preview','final'],fps:FPS,resolutions:Export.resolutions,outputs:[{container:'mov',videoCodec:'prores_ks',alpha:true,audioCodec:'aac',audioSampleRate:48000}],maxConcurrentRenders:1,transport:'http-local',offline:true};}
+function capabilities(){return {engineVersion,assetContracts:[1,2],kind:'composition',sourceFormats:[...FORMAT],profiles:['preview','final'],fps:FPS,resolutions:Export.resolutions,outputs:[{container:'mov',videoCodec:'prores_ks',alpha:true,audioCodec:'aac',audioSampleRate:48000}],maxConcurrentRenders:1,transport:'http-local',offline:true};}
 function parameterDescriptor(parameter,value,prefix=''){
  const {id,label,type,min,max,step,options,control}=parameter;
  return {id:prefix+id,sourceId:id,label,type,default:value,editable:EDITABLE.has(type),...(min!==undefined?{min,max,step}:{}),...(options?{options}:{}),...(control?{control}:{})};
@@ -25,6 +25,7 @@ function schema(asset){
 }
 function validateProject(project,entries){
  assertObject(project,'Proyecto MGT');
+ if(project.kind!==undefined&&project.kind!=='composition')throw Error('El proyecto no es una composición MGT; las transiciones usan otro contrato.');
  if(project.format!=='mgt-project'||![1,2].includes(project.version)||!Array.isArray(project.resources)||project.resources.length>320)throw Error('Versión o recursos de proyecto no compatibles.');
  const snapshot=project.snapshot;assertObject(snapshot,'Estado de proyecto');
  const scene=Scene.normalize(snapshot.state);
@@ -48,8 +49,8 @@ function makeJson(document,sourceHash){const parsed=Composition.parse(document);
 function makeProject(project,entries,sourceHash){return {format:'mgtproj',project:validateProject(project,entries),sourceHash};}
 function dependencies(asset,overrides={}){
  const fonts=schema(asset).flatMap(group=>group.parameters.filter(p=>p.type==='font').map(p=>({kind:'font',name:overrides[p.id]??p.default,embedded:false})));
- if(asset.format==='mgtproj')return [...asset.project.resources.map(r=>({kind:r.kind??'audio',name:r.name,embedded:true})),...fonts];
- const c=asset.document;return [...Object.entries({image:c.resources,video:c.videos,gif:c.gifs,svgAnimation:c.animatedSVGs,model:c.models}).flatMap(([kind,items])=>Object.values(items??{}).map(item=>({kind,name:item.name??kind,embedded:true}))),...fonts];
+ if(asset.format==='mgtproj')return [...asset.project.resources.map(r=>({kind:r.kind??'audio',name:r.name,embedded:true})),...(asset.project.snapshot.tracks.overlayLanes??[]).flatMap(lane=>lane.clips.flatMap(clip=>Object.values(clip.document.lotties??{}).map(item=>({kind:'lottie',name:item.name,embedded:true})))),...fonts];
+ const c=asset.document;return [...Object.entries({image:c.resources,video:c.videos,gif:c.gifs,svgAnimation:c.animatedSVGs,model:c.models,lottie:c.lotties}).flatMap(([kind,items])=>Object.values(items??{}).map(item=>({kind,name:item.name??kind,embedded:true}))),...fonts];
 }
 function prepare(asset,input={}){
  assertObject(input,'Solicitud de asset');
@@ -76,7 +77,7 @@ function prepare(asset,input={}){
  const fingerprint=hash(JSON.stringify({assetContract:2,engineVersion,sourceHash:asset.sourceHash,profile,fps,frames,aspect,resolution,overrides}));
  const warnings=[];
  if(asset.format==='mgt.json'&&asset.document.recommended?.duration===undefined&&input.duration===undefined)warnings.push('Sin duración recomendada; se usaron 3 segundos.');
- return {contractVersion:2,engineVersion,sourceFormat:asset.format,sourceVersion:asset.format==='mgt.json'?asset.document.version:asset.project.version,name:asset.format==='mgt.json'?asset.document.name:'Proyecto MGT',recommended:asset.format==='mgt.json'?asset.document.recommended??{}:{duration:asset.project.snapshot.state.duration,aspect:asset.project.snapshot.state.aspect,resolution:asset.project.settings?.resolution??1080},profile,fps,frames,duration,encodedDuration:frames/fps,aspect,resolution,width,height,alpha:true,hasAudio,streams,parameters:schema(asset),overrides,dependencies:dependencies(asset,overrides),fingerprint,warnings,scene,baseParams};
+ return {kind:'composition',contractVersion:2,engineVersion,sourceFormat:asset.format,sourceVersion:asset.format==='mgt.json'?asset.document.version:asset.project.version,name:asset.format==='mgt.json'?asset.document.name:'Proyecto MGT',recommended:asset.format==='mgt.json'?asset.document.recommended??{}:{duration:asset.project.snapshot.state.duration,aspect:asset.project.snapshot.state.aspect,resolution:asset.project.settings?.resolution??1080},profile,fps,frames,duration,encodedDuration:frames/fps,aspect,resolution,width,height,alpha:true,hasAudio,streams,parameters:schema(asset),overrides,dependencies:dependencies(asset,overrides),fingerprint,warnings,scene,baseParams};
 }
 function publicContract(c){const {scene,baseParams,...result}=c;return result;}
 function renderInput(asset,c){

@@ -1,9 +1,9 @@
 # Licencias de MGT
 
-Este documento delimita las licencias de MGT 1.6.4. No cambia licencias de terceros ni concede derechos que sus titulares no hayan otorgado.
+Este documento delimita las licencias de MGT 1.8.4. No cambia licencias de terceros ni concede derechos que sus titulares no hayan otorgado.
 
 ## Código propio: GPL-3.0-or-later
-El código propio de MGT (server.cjs, audio-store.cjs, moustache-media.cjs, wav-subtitles.cjs, storage.cjs, runtime.cjs, launcher.cjs, public/*.js, index.html, style.css, lanzadores, pruebas y scripts de empaquetado) se distribuye bajo GNU General Public License versión 3 o, a elección del destinatario, cualquier versión posterior. Texto íntegro en LICENSE.
+El código propio de MGT, incluido `engine/motor/` (servidor, renderizado, interfaz, pruebas y scripts de empaquetado), se distribuye bajo GNU General Public License versión 3 o, a elección del destinatario, cualquier versión posterior. Texto íntegro en LICENSE.
 
 Se permite usar, estudiar, modificar, vender y redistribuir cumpliendo la GPL. No se exige publicar modificaciones que permanezcan privadas. La distribución de binarios cubiertos exige proporcionar el código fuente correspondiente conforme a la licencia, aunque no se hayan modificado. La licencia no incluye garantía.
 
@@ -34,3 +34,5 @@ El nombre Moustache Graphics Tool/MGT y public/icon.png identifican el proyecto 
 COMPONENTES.json identifica versiones y orígenes. Mantener estos textos NO sustituye la auditoría de fuentes y obligaciones de distribución. Ver docs/PUBLICACION.md antes de distribuir el portable públicamente.
 
 Three.js 0.180.0 y GLTFLoader: MIT, licenses/Three-LICENSE.txt. Incluidos localmente en public/glb-engine.js.
+
+Lottie-web 5.13.0 (reproductor Canvas): MIT. El código de `public/lottie-vendor.js` se genera desde la distribución oficial incluida en `third-party/lottie-web/package/`; su aviso está en `third-party/lottie-web/package/LICENSE.md` y se copia a `documentacion/third-party/lottie-web/` en las entregas.

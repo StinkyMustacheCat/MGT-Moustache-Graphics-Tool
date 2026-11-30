@@ -1,7 +1,13 @@
-# MGT Engine 1.6.4
+# MGT Engine 1.8.4
 
-El Engine es el motor autónomo de MGT para inspeccionar y renderizar archivos `.mgt.json` y `.mgtproj` mediante una API HTTP local. No requiere abrir el Editor. La descarga para Windows x64 incluye Node, Playwright Core, Chromium, FFmpeg y ffprobe; en el repositorio solo se publica su código fuente.
+El Engine autónomo permite que una aplicación anfitriona inspeccione, preflight y renderice composiciones/proyectos MGT mediante una API local. No requiere abrir la interfaz del Editor. La aplicación anfitriona debe iniciar y cerrar el servidor de acuerdo con los contratos; el paquete no proporciona un adaptador para ningún NLE.
 
-Consulta el [contrato v1](MGT-ASSET-CONTRACT.md) y el [contrato v2](MGT-ASSET-CONTRACT-v2.md). El motor escucha en `127.0.0.1` y requiere que la aplicación anfitriona gestione su proceso, token y carpeta `MGT_DATA_ROOT` exclusiva. No trates composiciones de origen no confiable como código seguro.
+## Contratos
 
-El Engine es una API, no un plugin. No se incluyen adaptadores para DaVinci Resolve, Adobe Premiere Pro, Vegas Pro ni otros NLE; cada aplicación anfitriona debe implementar y validar el suyo. Versiones y procedencia de los componentes: [COMPONENTES.json](COMPONENTES.json). Licencia y alcance de avisos: [LICENSE](LICENSE) y [LICENSING.md](LICENSING.md).
+- [Assets v1](MGT-ASSET-CONTRACT.md): composición `.mgt.json`.
+- [Assets v2](MGT-ASSET-CONTRACT-v2.md): composición o proyecto `.mgtproj`, parámetros declarados y preflight/render.
+- [Transiciones visuales A/B v1](MGT-TRANSITION-CONTRACT-v1.md): entrega de fotogramas RGBA por el anfitrión y respuesta PNG de MGT.
+
+El servidor escucha solo en loopback. Las llamadas requieren el origen local y el token de sesión que indica la API; no expongas el puerto ni el token a la red. Los contratos describen validación, límites y errores explícitos. Las muestras generales están en [`examples/`](../examples/); los fixtures de compatibilidad de assets v2, en [`motor/examples/asset-v2-compat/`](../motor/examples/asset-v2-compat/).
+
+El Engine descargable incluye Node, Playwright Core, Chromium, FFmpeg y los avisos necesarios. Para versiones y hashes, consulta [COMPONENTES.json](COMPONENTES.json). El Engine no es un plugin instalable y cada aplicación anfitriona es responsable de desarrollar y validar su propio adaptador.

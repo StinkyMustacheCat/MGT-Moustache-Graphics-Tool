@@ -5,5 +5,5 @@ window.MGTMediaInput={async video(file){
  const response=await fetch('/api/media/video',{method:'POST',headers:{'X-Motion-Token':info.token,'X-Audio-Name':encodeURIComponent(file.name),'Content-Type':'application/octet-stream'},body:file});
  const result=await response.json();if(!response.ok)throw Error(result.error);
  const bytes=Uint8Array.from(atob(result.data),c=>c.charCodeAt(0)),metadata=MGTVideos.inspect(bytes);
- return {data:result.data,metadata,projectVideoId:result.projectVideoId,classification:result.classification,warnings:result.warnings??[]};
+ return {bytes,data:result.data,metadata,projectVideoId:result.projectVideoId,classification:result.classification,warnings:result.warnings??[]};
 }};

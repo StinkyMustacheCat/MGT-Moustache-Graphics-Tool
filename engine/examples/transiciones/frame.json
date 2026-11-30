@@ -1,0 +1,17 @@
+{
+  "transitionId": "<id temporal devuelto por import>",
+  "profile": "preview",
+  "fps": 30,
+  "width": 640,
+  "height": 360,
+  "frames": 30,
+  "cutFrame": 120,
+  "available": {
+    "A": { "firstOffset": -15, "lastOffset": 14 },
+    "B": { "firstOffset": -15, "lastOffset": 14 }
+  },
+  "params": { "curve": "smooth" },
+  "frameIndex": 0,
+  "offset": -15,
+  "inputs": { "A": "<PNG RGBA8 en base64 del saliente>", "B": "<PNG RGBA8 en base64 del entrante>" }
+}

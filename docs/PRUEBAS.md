@@ -1,15 +1,8 @@
-# MGT 1.6.4 - guía de pruebas
-
-La verificación de MGT 1.6.4 ejecutó `node --test tests/*.test.cjs`: 143 pruebas pasaron, sin fallos ni omisiones. También se inició el Editor portable y se comprobó el servidor, la interfaz, la ayuda y la biblioteca; el smoke test del Engine comprobó importación y render de JSON/proyecto, alfa, audio y cierre. No se probó compatibilidad con NLE ni con un segundo equipo, y no se incluyen adaptadores para NLE.
-
-El paquete incluye pruebas para el archivo y reapertura de proyectos (project-archive.test.cjs, project-roundtrip.integration.cjs), los assets MGT v1/v2, pistas de línea de tiempo y edición. Ejecuta las unitarias desde la raíz con `node --test tests/*.test.cjs`; las integraciones requieren el runtime configurado y se ejecutan individualmente desde `tests/`. Los resultados de pruebas consignados bajo encabezados de versiones anteriores describen esas versiones, no esta entrega.
-
-Los resultados y conteos bajo encabezados de versiones anteriores describen esas versiones; no son una declaracion de ejecucion de pruebas para este ZIP.
-
-## MGT 1.4.0 - pruebas (historico)
+# MGT 1.4.0 · pruebas
 
 `node --test tests/*.test.cjs` cubre 131 contratos internos. Las 11 integraciones vigentes en `tests/*.integration.cjs` pasaron con el runtime incluido. `overlay-lanes.integration.cjs` verifica pistas Overlay, superposición, traslado, recorte y ajuste al proyecto; `tracks-edit.integration.cjs` cubre duración recomendada/manual, historial, reemplazo de recursos, guardado contextual en Galería, pegado y Ctrl+Z. `project-roundtrip.integration.cjs` guarda un proyecto, reinicia el servidor y comprueba la reapertura de pistas y WAV, además del reenlace de un WAV omitido; `project-effects.integration.cjs` verifica efectos, recortes, ganancia y ajustes de exportación. `resources.integration.cjs` abre ejemplos 3D, GLB, vídeo, GIF y SVG animado en Overlay y salta entre fotogramas; `media-input.integration.cjs` cubre formatos de entrada. `export-tracks.integration.cjs` produce MP4 y comprueba fotogramas, capas, transparencia y mezcla de audio. Las suites de la interfaz antigua de seis pistas se conservan en `tests/legacy/` como referencia histórica y no se ejecutan contra 1.4.0.
 
+## Historial anterior
 
 # MGT 1.0.0 · pruebas de la primera versión estable
 

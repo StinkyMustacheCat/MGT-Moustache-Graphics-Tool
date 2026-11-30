@@ -127,3 +127,20 @@ a{color:var(--accent)}#handleLabel{color:var(--ink)}#dragHandle,.export-outline{
 #exportDialog .export-details>div{min-width:0}
 @media(max-width:650px){#exportDialog .export-details{grid-template-columns:1fr}.context-submenu-popup{left:auto!important;right:0;top:100%!important}}
 .stage-area{scrollbar-gutter:stable}
+/* Escenario y editor de código comparten el área superior; pistas y transporte no cambian. */
+#workspaceSplit{display:grid;grid-template-columns:minmax(0,1fr) 30px;flex:1;min-height:0;overflow:hidden}
+#workspaceSplit.with-code{grid-template-columns:minmax(300px,1fr) 10px minmax(280px,var(--code-width,38%)) 30px;gap:0}
+#stageColumn{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}
+#stageColumn .stage-area{flex:1;min-height:120px;height:auto;max-height:none}
+#codePanel{min-width:0;min-height:0;height:auto;overflow:hidden;border-radius:7px}
+#codePanel[hidden],#codeResize[hidden]{display:none!important}
+#codePanel #code{min-height:0;flex:1}
+#codePanel .code-actions{flex-wrap:wrap}
+#codePanel .code-toolbar{align-items:flex-start;flex-wrap:wrap}
+#codeResize{position:relative;cursor:col-resize;touch-action:none;background:var(--panel);border-inline:1px solid var(--line)}
+#codeResize::after{content:'';position:absolute;top:38%;bottom:38%;left:3px;width:2px;border-radius:3px;background:var(--accent)}
+#codeResize:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#codeToggle{display:flex;align-items:center;justify-content:center;min-width:30px;padding:8px 5px;writing-mode:vertical-rl;text-orientation:mixed;font-size:.78rem;letter-spacing:.03em;color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:0 7px 7px 0;cursor:pointer}
+#codeToggle:hover{background:var(--control)}#codeToggle:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#workspaceSplit.code-collapsed #codeToggle{border-radius:7px}
+@media(max-width:1100px){#workspaceSplit.with-code{grid-template-columns:minmax(0,1fr) 30px;grid-template-rows:minmax(170px,1fr) minmax(170px,1fr)}#workspaceSplit.with-code #stageColumn{grid-column:1;grid-row:1}#workspaceSplit.with-code #codeResize{display:none}#workspaceSplit.with-code #codePanel{grid-column:1;grid-row:2;border-top:2px solid var(--accent)}#workspaceSplit.with-code #codeToggle{grid-column:2;grid-row:1/3}}

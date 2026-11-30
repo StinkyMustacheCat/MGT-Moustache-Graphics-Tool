@@ -25,6 +25,7 @@ function stage(destination,runtimeSource){
  copy(path.join(source,'LEEME.md'),path.join(output,'LEEME.txt'));
  copy(path.join(source,'licenses'),path.join(docs,'licenses'));
  copy(path.join(source,'third-party','ffmpeg'),path.join(docs,'third-party','ffmpeg'));
+ copy(path.join(source,'third-party','lottie-web','package','LICENSE.md'),path.join(docs,'third-party','lottie-web','LICENSE.md'));
  fs.mkdirSync(path.join(output,'galeria'));fs.mkdirSync(path.join(output,'subtitulos'));
  for(const name of ['01-fondo.mgt.json','02-corazon.mgt.json','03-perspectiva.mgt.json'])copy(path.join(source,'examples',name),path.join(output,'galeria',name));
  const hashes={};function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const full=path.join(dir,entry.name);if(entry.isDirectory())walk(full);else if(entry.isFile()){const relative=path.relative(output,full).split(path.sep).join('/');if(relative!=='SHA256-MANIFEST.json')hashes[relative]=crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');}else throw Error('Enlace no admitido: '+full);}}walk(output);

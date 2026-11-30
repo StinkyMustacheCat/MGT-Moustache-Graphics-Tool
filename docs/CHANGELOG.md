@@ -1,3 +1,11 @@
+# MGT 1.8.4 · Escenario + Código
+
+- Añade la vista conjunta Escenario + Código, con borradores y actualización de composiciones sin cambiar la posición ni el recorte del clip.
+- Publica el Editor portable y el Engine autónomo en descargas separadas para Windows x64; el Engine conserva contratos de assets v1/v2 y transiciones A/B v1, sin adaptadores para NLE.
+- Actualiza las guías, ejemplos genéricos, componentes y manifiestos de integridad. Las muestras que antes identificaban una aplicación anfitriona se presentan como ejemplos de compatibilidad genéricos.
+- Las 153 pruebas unitarias y las comprobaciones smoke de ambos paquetes pasaron en esta entrega.
+- `MGT.exe` conserva metadata FileVersion/ProductVersion `1.4.0.0`; el compilador de .NET Framework no estaba disponible y el ejecutable no se reconstruyó.
+
 # MGT 1.6.4 · duración propia de MGT y motor autónomo
 
 - Añade duración propia para los clips MGT sin modificar su duración visible ni el archivo `.mgt.json` original; vista previa y exportación comparten el cálculo de fotogramas.

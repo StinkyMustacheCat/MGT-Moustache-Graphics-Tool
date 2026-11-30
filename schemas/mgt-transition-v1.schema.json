@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mgt.local/schemas/mgt-transition-v1.schema.json",
+  "title": "MGT visual transition contract v1",
+  "description": "A/B transition document. The engine additionally validates parameter values and recommended duration against min/max.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "contractVersion", "id", "version", "name", "recommended", "duration", "output", "parameters", "html", "css", "render"],
+  "properties": {
+    "kind": { "const": "transition" },
+    "contractVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9.-]{2,79}$" },
+    "version": { "enum": [2, 3, 4] },
+    "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "recommended": {
+      "type": "object",
+      "required": ["duration"],
+      "properties": {
+        "duration": { "type": "number", "minimum": 0.1, "maximum": 30 },
+        "aspect": { "enum": ["horizontal", "vertical", "square", "classic"] },
+        "resolution": { "enum": [480, 540, 720, 1080, 1440, 2160] }
+      },
+      "additionalProperties": false
+    },
+    "duration": {
+      "type": "object",
+      "required": ["min", "max", "adaptation"],
+      "properties": {
+        "min": { "type": "number", "minimum": 0.1, "maximum": 30 },
+        "max": { "type": "number", "minimum": 0.1, "maximum": 30 },
+        "adaptation": { "const": "stretch" }
+      },
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "required": ["alpha", "colorSpace"],
+      "properties": {
+        "alpha": { "const": "straight" },
+        "colorSpace": { "const": "srgb-bt709-sdr" }
+      },
+      "additionalProperties": false
+    },
+    "parameters": {
+      "type": "array",
+      "maxItems": 48,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "type", "default"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,39}$" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "type": { "enum": ["text", "number", "color", "boolean", "select", "font"] },
+          "default": {},
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number", "exclusiveMinimum": 0 },
+          "options": { "type": "array", "minItems": 1, "maxItems": 30, "uniqueItems": true, "items": { "type": "string" } },
+          "control": { "enum": ["slider", "number"] },
+          "randomize": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "html": { "type": "string", "maxLength": 2000000 },
+    "css": { "type": "string", "maxLength": 2000000 },
+    "render": { "type": "string", "maxLength": 2000000 },
+    "metadata": { "type": "object" }
+  }
+}

@@ -1,0 +1,16 @@
+MGT 1.7.0 · PROMPT ESPECIALIZADO · TRANSICIÓN VISUAL A/B
+
+Genera un único JSON de transición MGT válido, autocontenido, sin Markdown, imports, URLs ni recursos externos. Una transición NO es una composición normal: declara obligatoriamente `kind:"transition"`, `contractVersion:1` e `id` estable (minúsculas, dígitos, puntos y guiones). El motor de transiciones la importa por `/api/transition/v1/import`; el editor de Código sigue reservado a composiciones normales.
+
+Estructura superior obligatoria: `kind`, `contractVersion`, `id`, `version`, `name`, `recommended`, `duration`, `output`, `parameters`, `html`, `css`, `render`. Usa `version:2` para esta primera variante. `recommended:{"duration":1}` expresa segundos sugeridos; `duration:{"min":0.1,"max":3,"adaptation":"stretch"}` fija rango editable. El valor recomendado debe estar dentro del rango; el máximo admitido por el motor es 30 s. `output:{"alpha":"straight","colorSpace":"srgb-bt709-sdr"}` es obligatorio. El host decide dimensiones pares, FPS 15/24/30/60 y duración concreta en fotogramas; no fijes un codec o una resolución rígida en el JSON.
+
+Entradas: `ctx.inputA` es la imagen RGBA del clip saliente y `ctx.inputB` la del entrante, ambas ya renderizadas por el host para el mismo fotograma de la transición. Son objetos Image decodificados y se pueden dibujar con Canvas 2D. No son URLs ni archivos. El host entrega las dos entradas en cada solicitud, incluso antes o después del corte; MGT no busca fotogramas faltantes ni inventa handles. El audio queda fuera: lo mezcla el editor anfitrión.
+
+`render` es el cuerpo SÍNCRONO de una función que recibe `ctx`. Disponibles: root, inputA, inputB, params, width, height, frame, fps, time, duration, progress (0..1, incluido el último fotograma), authoredTime, recommendedDuration, cutOffsetFrames, cutOffsetSeconds, seed y random(index). La transición debe seguir `ctx.progress`, no un reloj del navegador; la duración elegida estira el progreso. `ctx.time` es tiempo físico de salida y `ctx.authoredTime` recorre la duración recomendada. Usa los dos inputs de modo visible y determinista. Para búsquedas o reproducción inversa, cada render debe reconstruir su fotograma sin depender del anterior; limpia el canvas antes de dibujar. No uses Math.random, Date, performance.now, requestAnimationFrame, CSS animations/transitions autónomas, setTimeout, fetch, WebSocket ni estado global mutable.
+
+HTML/CSS/SVG inline/Canvas 2D sí están permitidos; usa ctx.root y ctx.width/height. No declares recursos, vídeo/GIF/SVG animado, subtítulos, scene3d, modelos, paradas ni audio en esta versión. Parámetros editables admitidos: text, number, color, boolean, select y font, con las mismas reglas de tipos y límites de MGT. Cada parámetro declarado debe influir en render. No declares campos superiores no definidos por el contrato.
+
+Antes de responder, verifica que A domine en progress=0 y B en progress=1, que las dos entradas sean distintas en tu diseño, que el resultado conserve alfa, y que un fotograma solicitado fuera de orden produzca el mismo resultado. Si no puedes comprobarlo ejecutando MGT, no afirmes que hiciste pruebas.
+
+SOLICITUD DEL USUARIO
+[Describe la transición visual deseada, duración recomendada y rango, estilo, parámetros editables y cómo se mezclan A y B.]

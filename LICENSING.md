@@ -1,9 +1,9 @@
 # Licencias de MGT
 
-Este documento delimita las licencias de MGT 1.6.4. No cambia licencias de terceros ni concede derechos que sus titulares no hayan otorgado.
+Este documento delimita las licencias de MGT 1.8.4. No cambia licencias de terceros ni concede derechos que sus titulares no hayan otorgado.
 
 ## Código propio: GPL-3.0-or-later
-El código propio de MGT (server.cjs, audio-store.cjs, moustache-media.cjs, wav-subtitles.cjs, storage.cjs, runtime.cjs, launcher.cjs, public/*.js, index.html, style.css, lanzadores, pruebas y scripts de empaquetado) se distribuye bajo GNU General Public License versión 3 o, a elección del destinatario, cualquier versión posterior. Texto íntegro en LICENSE.
+El código propio de MGT, incluidos el editor y `engine/motor/` (servidores, renderizado, interfaz, lanzadores, pruebas y scripts de empaquetado), se distribuye bajo GNU General Public License versión 3 o, a elección del destinatario, cualquier versión posterior. Texto íntegro en LICENSE.
 
 Se permite usar, estudiar, modificar, vender y redistribuir cumpliendo la GPL. No se exige publicar modificaciones que permanezcan privadas. La distribución de binarios cubiertos exige proporcionar el código fuente correspondiente conforme a la licencia, aunque no se hayan modificado. La licencia no incluye garantía.
 
